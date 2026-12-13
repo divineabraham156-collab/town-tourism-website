@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}{{ entry.title }} | Epinmi Akoko History{% endblock %}
+{% block meta_description %}{{ entry.content|truncatewords:30 }}{% endblock %}
+{% block content %}
+<section class="section-cream section-inner editorial-page detail-page history-detail-page">
+    <div class="section-number">02</div>
+    <p class="section-label">History Detail</p>
+    <h2 class="section-title">{{ entry.title }}</h2>
+    {% if entry.year %}<p class="section-desc">Year: {{ entry.year }}</p>{% endif %}
+    {% if entry.source %}<p class="section-desc">Source: {{ entry.source }}</p>{% endif %}
+    {% if entry.image %}
+    <div class="history-image-wrap">
+        <img src="{{ entry.image.url }}" alt="{{ entry.title }}" loading="lazy">
+    </div>
+    {% endif %}
+    <div class="history-detail-content">
+        {{ entry.content|linebreaks }}
+    </div>
+    <div style="margin-top: 24px;">
+        <a href="{% url 'history' %}" class="section-cta">&larr; Back to History</a>
+    </div>
+</section>
+{% endblock %}

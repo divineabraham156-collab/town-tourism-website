@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<rss version="2.0">
+  <channel>
+    <title>Epinmi Akoko News</title>
+    <link>{{ request.build_absolute_uri('/')|slice:':-1' }}</link>
+    <description>Latest news, culture articles, and announcements for Epinmi Akoko.</description>
+    <language>en-us</language>
+    {% for article in articles %}
+    <item>
+      <title>{{ article.title|escape }}</title>
+      <link>{{ request.build_absolute_uri(article.get_absolute_url) }}</link>
+      <description>{{ article.excerpt|escape }}</description>
+      <pubDate>{{ article.published_date|date:'r' }}</pubDate>
+      <guid>{{ request.build_absolute_uri(article.get_absolute_url) }}</guid>
+    </item>
+    {% endfor %}
+  </channel>
+</rss>

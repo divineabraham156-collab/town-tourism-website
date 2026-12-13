@@ -1,0 +1,293 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Home | Epinmi Akoko Kingdom{% endblock %}
+{% block meta_description %}Discover the royal heritage, history, culture, and community stories of Epinmi Akoko, Ondo State, Nigeria.{% endblock %}
+{% block content %}
+<section class="hero hero-prototype" id="home">
+    <picture class="hero-media">
+        <source media="(min-width:1200px)" srcset="{% static 'images/hero-1400.jpg' %}">
+        <source media="(min-width:700px)" srcset="{% static 'images/hero-800.jpg' %}">
+        <img src="{% static 'images/hero-640.jpg' %}" alt="A royal figure seated at an Epinmi Akoko celebration" class="hero-media" loading="eager">
+    </picture>
+
+    <div class="hero-content">
+        <p class="hero-tagline">The Official Website of</p>
+        <h1 class="hero-title">His Royal Majesty Oba Gbiri Ayodele Femi Idris, Ajiwo II</h1>
+        <p class="hero-subtitle">Honouring the history, culture, and living traditions of Epinmi Akoko, Ondo State, Nigeria.</p>
+        <div class="hero-actions">
+            <a href="{% url 'lineage' %}" class="hero-cta" aria-label="Explore the royal lineage of Epinmi Akoko">Explore his dynastic chronicle <span class="hero-cta-arrow">&rarr;</span></a>
+            <a href="{% url 'contact' %}" class="hero-ghost">Contact the Secretariat</a>
+        </div>
+        <div class="hero-stats">
+            <div class="hero-stat">
+                <strong>3+</strong>
+                <span>Years on the throne</span>
+            </div>
+            <div class="hero-stat">
+                <strong>Living</strong>
+                <span>Culture and traditions</span>
+            </div>
+            <div class="hero-stat">
+                <strong>Shared</strong>
+                <span>Stories and community</span>
+            </div>
+        </div>
+    </div>
+    <aside class="hero-panel">
+        <div>
+            <p class="section-label">Royal Heritage</p>
+            <h3 class="hero-panel-title">The Stool of the Gbiri</h3>
+            <p class="hero-panel-desc">Rooted in ancient migrations from the Benin Kingdom, the Epinmi throne passes through our historic ruling houses to unite our people at home and in the diaspora. Under His Royal Majesty, Oba Ayodele Femi Idris (Ajiwo II), the Gbirimojo of Epinmi Kingdom, the palace bridges our heritage with a progressive future.
+Gbiri k’ọ́ pẹ́ l’orí oyè! Epinmi a gbe wa o! (Long live the Gbiri on the throne! May Epinmi prosper and favor us!)
+</p>
+        </div>
+        <a href="{% url 'lineage' %}" class="section-cta">Explore the Royal Lineage <span>&rarr;</span></a>
+    </aside>
+</section>
+
+<section class="section-cream" id="history">
+    <div class="section-inner section-split">
+        <div class="story-intro">
+            <div class="section-number">01</div>
+            <p class="section-label">THE EPINMI STORY</p>
+            <h2 class="section-title">A Kingdom Forged in the Hills.</h2>
+            <p class="section-desc">Tracing its roots to the ancient Benin Kingdom, Epinmi Akoko carved its place among the rocky hills of Ondo State. Blending Yoruba heritage with our indigenous Ehueun tongue, we stand united across our historic quarters—driven by Omoluka, education, and progress.
+</p>
+            <div class="feature-grid">
+                <article class="feature-card">
+                    <div>
+                        <p class="feature-card-tag">Tradition</p>
+                        <h3>Lineage & Identity</h3>
+                    </div>
+                    <p>Trace the kingdom&rsquo;s ancestral story and the cultural values that guide it.</p>
+                    <a href="{% url 'lineage' %}" class="section-cta">Read More <span>&rarr;</span></a>
+                </article>
+                <article class="feature-card">
+                    <div>
+                        <p class="feature-card-tag">Memory</p>
+                        <h3>Historic Moments</h3>
+                    </div>
+                    <p>Follow the timeline of important events, ceremonies, and milestones.</p>
+                    <a href="{% url 'history' %}" class="section-cta">View Timeline <span>&rarr;</span></a>
+                </article>
+                <article class="feature-card">
+                    <div>
+                        <p class="feature-card-tag">Voice</p>
+                        <h3>Community Narratives</h3>
+                    </div>
+                    <p>Preserve oral history and contemporary perspectives in one digital archive.</p>
+                    <a href="{% url 'news_list' %}" class="section-cta">Open Stories <span>&rarr;</span></a>
+                </article>
+            </div>
+        </div>
+        <div class="quote-card">
+            <p class="quote-mark">&ldquo;</p>
+            <p class="quote-text">The true strength of a kingdom is not only remembered in monuments, but renewed in the hearts of those who keep its story alive.</p>
+            <div class="quote-footer">
+                <strong>Royal Heritage Statement</strong>
+                <span>Prepared for public engagement</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "Epinmi Akoko history timeline",
+    "itemListElement": [
+    {% for entry in history_entries %}
+        {
+            "@type": "ListItem",
+            "position": {{ forloop.counter }},
+            "name": "{{ entry.title|escapejs }}"
+        }{% if not forloop.last %},{% endif %}
+    {% endfor %}
+    ]
+}
+</script>
+
+<section class="section-dark" id="heritage">
+    <div class="section-inner">
+        <div class="section-number">02</div>
+        <p class="section-label">The Heritage</p>
+        <div class="explore-grid">
+            <a class="explore-card" href="{% url 'history' %}">
+                <h3 class="explore-icon">History</h3>
+                <p>Unveil stories of Epinmi Akoko and its historical significance.</p>
+            </a>
+            <a class="explore-card" href="{% url 'festivals' %}">
+                <h3 class="explore-icon">Culture & Festivals</h3>
+                <p>Celebrate festivals, art, language, rituals, and traditions.</p>
+            </a>
+            <a class="explore-card" href="{% url 'gallery' %}">
+                <h3 class="explore-icon">Gallery</h3>
+                <p>View images and videos that document important occasions.</p>
+            </a>
+            <a class="explore-card" href="{% url 'news_list' %}">
+                <h3 class="explore-icon">News</h3>
+                <p>Read recent updates and stories from the kingdom.</p>
+            </a>
+            <a class="explore-card" href="{% url 'events' %}">
+                <h3 class="explore-icon">Events</h3>
+                <p>Keep up with festivals, ceremonies, and community programs.</p>
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="section-cream" id="gallery">
+    <div class="section-inner">
+        <div class="gallery-header">
+            <div>
+                <div class="section-number">03</div>
+                <p class="section-label">Life in Epinmi</p>
+                <h2 class="section-title">Scenes of Our People & Tradition.</h2>
+            </div>
+            <a href="{% url 'gallery' %}" class="section-cta">View Gallery <span>&rarr;</span></a>
+        </div>
+        <div class="gallery-feature">
+            {% if featured_images and featured_images.0.image %}
+            <div class="gallery-feature-large">
+                <img src="{{ featured_images.0.image.url }}" alt="{{ featured_images.0.title }}" loading="lazy">
+                <div class="gallery-feature-caption">
+                    <p class="section-label">Featured Image</p>
+                    <h3>{{ featured_images.0.title }}</h3>
+                </div>
+            </div>
+            <div class="gallery-mosaic">
+                {% for item in featured_images|slice:":3" %}
+                <div class="gallery-item compact">
+                    {% if item.image %}
+                    <img src="{{ item.image.url }}" alt="{{ item.title }}" loading="lazy">
+                    {% endif %}
+                    <div class="gallery-overlay"><span>{{ item.title }}</span></div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="gallery-feature-large">
+                <img src="https://images.unsplash.com/photo-1544211087-4d3c70cd07a7?w=1000&q=80" alt="Cultural festival" loading="lazy">
+                <div class="gallery-feature-caption">
+                    <p class="section-label">Featured Image</p>
+                    <h3>Festival Procession in traditional dress</h3>
+                </div>
+            </div>
+            <div class="gallery-mosaic">
+                <div class="gallery-item compact"><img src="https://images.unsplash.com/photo-1544211087-4d3c70cd07a7?w=800&q=80" alt="Cultural procession" loading="lazy"><div class="gallery-overlay"><span>Procession</span></div></div>
+                <div class="gallery-item compact"><img src="https://images.unsplash.com/photo-1518998053901-5348d3961a04?w=800&q=80" alt="Traditional attire" loading="lazy"><div class="gallery-overlay"><span>Attire</span></div></div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<section class="section-dark" id="news">
+    <div class="section-inner">
+        <div class="news-header">
+            <div>
+                <div class="section-number">04</div>
+                <p class="section-label">TOWN DISPATCH</p>
+                <h2 class="section-title">News & Palace Updates.</h2>
+            </div>
+            <a href="{% url 'news_list' %}" class="section-cta">Read All News <span>&rarr;</span></a>
+        </div>
+        <div class="news-grid">
+            {% for article in latest_news %}
+            <article class="news-card">
+                {% if article.featured_image %}<img src="{{ article.featured_image.url }}" alt="{{ article.title }}" loading="lazy">{% endif %}
+                <div class="news-card-content">
+                    <p class="news-card-meta">{{ article.published_date|date:'F j, Y' }} &bull; <a href="{% url 'author_articles' article.author_slug %}">{{ article.author }}</a></p>
+                    <h3>{{ article.title }}</h3>
+                    <p>{{ article.excerpt|truncatewords:20 }}</p>
+                    <a href="{{ article.get_absolute_url }}" class="news-link">Read More <span>&rarr;</span></a>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section-dark" id="events">
+    <div class="section-inner">
+        <div class="events-header">
+            <div>
+                <div class="section-number">05</div>
+                <p class="section-label">Calendar</p>
+                <h2 class="section-title">Upcoming Events</h2>
+            </div>
+            <a href="{% url 'events' %}" class="section-cta">View All Events <span>&rarr;</span></a>
+        </div>
+        <div class="events-grid">
+            {% for event in upcoming_events %}
+            <article class="event-card">
+                {% if event.image %}
+                <div class="event-thumb-wrap">
+                    <img src="{{ event.image.url }}" alt="{{ event.title }}" class="event-thumb" loading="lazy">
+                </div>
+                {% endif %}
+                <div class="event-card-body">
+                    <div class="event-date">{{ event.start_date|date:'d M Y' }}</div>
+                    <h3>{{ event.title }}</h3>
+                    <p class="event-location-text">{{ event.location }}</p>
+                    <p>{{ event.description|truncatewords:25 }}</p>
+                </div>
+                <div class="event-actions">
+                    <a class="section-cta" href="{{ event.get_absolute_url }}">Event Details <span>&rarr;</span></a>
+                </div>
+            </article>
+            {% empty %}
+            <div class="empty-state">
+                <p>No upcoming events are scheduled right now. Please check back soon.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section-cream" id="contact">
+    <div class="section-inner">
+        <div class="section-number">06</div>
+        <p class="section-label">Get in Touch</p>
+        <h2 class="section-title">Connect with the kingdom.</h2>
+        <div class="contact-shell">
+            <div class="contact-intro">
+                <p class="section-desc">Have questions about our heritage, want to contribute stories, or interested in partnerships? We'd love to hear from you.</p>
+                <a href="{% url 'contact' %}" class="section-cta">Send a Message <span>&rarr;</span></a>
+            </div>
+            <div class="contact-info-feature">
+                <div class="contact-info-item">
+                    <div class="contact-info-icon">📍</div>
+                    <div class="contact-info-text">
+                        <h5>Address</h5>
+                        <p>Epinmi Palace, Epinmi Akoko, Ondo State</p>
+                    </div>
+                </div>
+                <div class="contact-info-item">
+                    <div class="contact-info-icon">📞</div>
+                    <div class="contact-info-text">
+                        <h5>Phone</h5>
+                        <p>+234 903 496 8542</p>
+                    </div>
+                </div>
+                <div class="contact-info-item">
+                    <div class="contact-info-icon">📧</div>
+                    <div class="contact-info-text">
+                        <h5>Email</h5>
+                        <p>info@epinmiakoko.ng</p>
+                    </div>
+                </div>
+            </div>
+            <div class="contact-decor" aria-hidden="true">
+                <div class="contact-decor-circle">
+                    <div class="contact-crown">♚</div>
+                </div>
+            </div>
+        </div>
+        <div class="contact-footer">
+            <p class="contact-footer-copy">&copy; 2025 Epinmi Akoko Kingdom. All rights reserved.</p>
+        </div>
+    </div>
+</section>
+{% endblock %}

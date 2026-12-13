@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Royal Lineage | Epinmi Akoko Kingdom{% endblock %}
+{% block meta_description %}Discover the royal lineage, monarchs, and ancestral leadership of Epinmi Akoko Kingdom.{% endblock %}
+{% block content %}
+<section class="section-dark section-inner editorial-page lineage-page">
+    <div class="section-number">02</div>
+    <p class="section-label">Royal Lineage</p>
+    <h2 class="section-title">The monarchs and ancestral leaders of the kingdom.</h2>
+    <p class="section-desc">Tracing the royal succession, historical contributions, and continuous leadership of Epinmi Akoko.</p>
+
+    <div class="lineage-controls">
+        <input id="lineage-search" type="search" placeholder="Search lineage by name or title..." aria-label="Search lineage">
+    </div>
+
+    <div class="events-grid" id="lineage-list">
+        {% for ruler in rulers %}
+        <article class="event-card ruler-card" data-name="{{ ruler.name|lower }} {{ ruler.title|lower }}">
+            {% if ruler.portrait %}
+            <div class="event-thumb-wrap">
+                <img src="{{ ruler.portrait.url }}" alt="{{ ruler.name }}" class="event-thumb ruler-portrait" loading="lazy">
+            </div>
+            {% endif %}
+            <div class="event-card-body">
+                <div class="event-date">{{ ruler.reign_display }}</div>
+                <h4>{{ ruler.name }}</h4>
+                <p class="ruler-title-tag"><strong>{{ ruler.title }}</strong></p>
+                <div class="ruler-bio">
+                    <p>{{ ruler.biography|linebreaks }}</p>
+                </div>
+                {% if ruler.source %}
+                <small class="history-source">Source: {{ ruler.source }}</small>
+                {% endif %}
+            </div>
+        </article>
+        {% empty %}
+        <div class="empty-state" style="grid-column: 1 / -1;">
+            <p>Royal lineage archive coming soon!</p>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

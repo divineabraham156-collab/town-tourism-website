@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %}Festivals & Ceremonies | Epinmi Akoko Kingdom{% endblock %}
+{% block meta_description %}Explore traditional festivals, cultural ceremonies, and community celebrations in Epinmi Akoko Kingdom.{% endblock %}
+{% block content %}
+<section class="section-cream section-inner editorial-page festivals-page">
+    <div class="section-number">03</div>
+    <p class="section-label">Festivals & Celebrations</p>
+    <h2 class="section-title">Celebrations that unite the community.</h2>
+    <p class="section-desc">From harvest thanksgivings to royal pageantry, discover the vibrant festivals celebrated across the seasons.</p>
+    
+    {% if events %}
+    <div class="events-grid">
+        {% for event in events %}
+        <article class="event-card">
+            {% if event.image %}
+            <div class="event-thumb-wrap">
+                <img src="{{ event.image.url }}" alt="{{ event.title }}" class="event-thumb" loading="lazy">
+            </div>
+            {% endif %}
+            <div class="event-card-body">
+                <div class="event-date">{{ event.start_date|date:'d M Y' }}</div>
+                <h4>{{ event.title }}</h4>
+                {% if event.location %}
+                <p class="event-location-text">📍 {{ event.location }}</p>
+                {% endif %}
+                <p>{{ event.description|truncatewords:25 }}</p>
+                <div class="event-actions">
+                    <a class="section-cta" href="{{ event.get_absolute_url }}">Festival details &rarr;</a>
+                </div>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state" style="text-align: center; padding: 60px 20px;">
+        <p>Festival schedule coming soon!</p>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}

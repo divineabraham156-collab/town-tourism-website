@@ -1,0 +1,64 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Epinmi Akoko Kingdom{% endblock %}</title>
+    <meta name="description" content="{% block meta_description %}Epinmi Akoko Kingdom - cultural heritage portal preserving the history, traditions, and living stories of Epinmi Akoko and Ile-Ife.{% endblock %}">
+    <meta property="og:title" content="{% block og_title %}Epinmi Akoko Kingdom{% endblock %}">
+    <meta property="og:description" content="{% block og_description %}Epinmi Akoko Kingdom - cultural heritage portal.{% endblock %}">
+    <meta property="og:image" content="{% block og_image %}{{ request.build_absolute_uri }}{% static 'images/og-default.jpg' %}{% endblock %}">
+    <meta property="og:url" content="{{ request.build_absolute_uri }}">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Oswald:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=22">
+    {% block extra_css %}{% endblock %}
+</head>
+<body class="{% if request.resolver_match.url_name == 'home' %}home-page{% endif %}">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <button class="mobile-menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar">
+        <span></span><span></span><span></span>
+    </button>
+    <aside class="sidebar" id="sidebar" role="navigation" aria-label="Primary navigation" aria-hidden="false">
+        <div class="sidebar-logo">
+            <div class="sidebar-logo-icon">✦</div>
+            <div class="sidebar-logo-text">EPINMI AKOKO<br>HERITAGE</div>
+        </div>
+        <div class="sidebar-divider"></div>
+        <button class="sidebar-menu-btn" type="button" aria-label="Toggle menu">
+            <span></span><span></span><span></span>
+        </button>
+        <ul class="sidebar-nav">
+            <li><a href="{% url 'home' %}" class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}">Home</a></li>
+            <li><a href="{% url 'history' %}" class="{% if request.resolver_match.url_name in 'history,history_detail' %}active{% endif %}">History</a></li>
+            <li><a href="{% url 'lineage' %}" class="{% if request.resolver_match.url_name == 'lineage' %}active{% endif %}">Royal Lineage</a></li>
+            <li><a href="{% url 'festivals' %}" class="{% if request.resolver_match.url_name == 'festivals' %}active{% endif %}">Festivals</a></li>
+            <li><a href="{% url 'gallery' %}" class="{% if request.resolver_match.url_name == 'gallery' %}active{% endif %}">Gallery</a></li>
+            <li><a href="{% url 'news_list' %}" class="{% if request.resolver_match.url_name in 'news_list,news_detail,author_articles' %}active{% endif %}">News</a></li>
+            <li><a href="{% url 'events' %}" class="{% if request.resolver_match.url_name in 'events,event_detail' %}active{% endif %}">Events</a></li>
+            <li><a href="{% url 'contact' %}" class="{% if request.resolver_match.url_name == 'contact' %}active{% endif %}">Contact</a></li>
+        </ul>
+        <div class="sidebar-footer">
+            <div class="sidebar-footer-seal">✦</div>
+            <div class="sidebar-footer-text">Pride. Legacy. Culture.</div>
+        </div>
+    </aside>
+
+    <main id="main-content" class="main-content">
+        {% if messages %}
+            <div class="message-panel">
+                {% for message in messages %}
+                    <div class="message {{ message.tags }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+        {% block content %}{% endblock %}
+    </main>
+
+    <script src="{% static 'js/main.js' %}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

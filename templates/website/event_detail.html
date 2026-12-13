@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+{% block title %}{{ event.title }} | Epinmi Akoko Events{% endblock %}
+{% block meta_description %}{{ event.description|truncatewords:25 }}{% endblock %}
+{% block content %}
+<section class="section-dark section-inner editorial-page detail-page event-detail-page">
+    <div class="section-number">06</div>
+    <p class="section-label">Event Details</p>
+    <h2 class="section-title">{{ event.title }}</h2>
+    <p class="section-desc">
+        <strong>Date & Time:</strong>
+        {% if event.end_date and event.end_date != event.start_date %}
+            {{ event.start_date|date:'F j, Y \a\t g:i a' }} &ndash; {{ event.end_date|date:'F j, Y \a\t g:i a' }}
+        {% else %}
+            {{ event.start_date|date:'F j, Y \a\t g:i a' }}
+        {% endif %}
+    </p>
+    {% if event.location %}
+    <p class="section-desc"><strong>Location:</strong> {{ event.location }}</p>
+    {% endif %}
+
+    <div class="event-detail-body">
+        {% if event.image %}
+        <figure class="event-detail-image">
+            <img src="{{ event.image.url }}" alt="{{ event.title }}" loading="lazy">
+        </figure>
+        {% endif %}
+        <div class="event-desc-text">
+            {{ event.description|linebreaks }}
+        </div>
+    </div>
+
+    {% if event.is_upcoming %}
+    <div class="event-rsvp">
+        <h3>Reserve Your Place (RSVP)</h3>
+        <form method="post" class="contact-form">
+            {% csrf_token %}
+            {% if form.non_field_errors %}
+            <div class="form-errors">{{ form.non_field_errors }}</div>
+            {% endif %}
+            <div class="form-row">
+                <label for="id_name">Name *</label>
+                {{ form.name }}
+                {% if form.name.errors %}<div class="field-error">{{ form.name.errors }}</div>{% endif %}
+            </div>
+            <div class="form-row">
+                <label for="id_email">Email *</label>
+                {{ form.email }}
+                {% if form.email.errors %}<div class="field-error">{{ form.email.errors }}</div>{% endif %}
+            </div>
+            <div class="form-row">
+                <label for="id_guests">Number of Guests</label>
+                {{ form.guests }}
+                {% if form.guests.errors %}<div class="field-error">{{ form.guests.errors }}</div>{% endif %}
+            </div>
+            <div class="form-row">
+                <label for="id_notes">Special Notes / Requests</label>
+                {{ form.notes }}
+                {% if form.notes.errors %}<div class="field-error">{{ form.notes.errors }}</div>{% endif %}
+            </div>
+            <button type="submit" class="section-cta">Submit RSVP</button>
+        </form>
+    </div>
+    <div style="margin-top: 24px;">
+        <a href="{% url 'events_ics' %}" class="section-cta">Download Event Calendar (.ics) <span>&rarr;</span></a>
+    </div>
+    {% else %}
+    <div class="event-rsvp event-archived">
+        <h3>Past Event Archive</h3>
+        <p>This event has already taken place. Browse the <a href="{% url 'gallery' %}#past-events">past events gallery</a> for pictures and memories.</p>
+    </div>
+    {% endif %}
+
+    <div style="margin-top: 28px;">
+        <a href="{% url 'events' %}" class="section-link">&larr; Back to all events</a>
+    </div>
+</section>
+{% endblock %}

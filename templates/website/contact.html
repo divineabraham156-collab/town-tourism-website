@@ -1,0 +1,55 @@
+﻿{% extends 'base.html' %}
+{% block title %}Contact | Epinmi Akoko Kingdom{% endblock %}
+{% block content %}
+<section class="section-dark section-inner contact-page">
+    <div class="section-number">07</div>
+    <p class="section-label">Contact Us</p>
+    <h2 class="section-title">We would love to hear from you.</h2>
+    <div class="contact-grid">
+        <form method="post" class="contact-form" action="{% url 'contact' %}">
+            {% csrf_token %}
+            <div class="honeypot-field">
+                <input type="text" name="hp" tabindex="-1" autocomplete="off">
+            </div>
+            {% if form.non_field_errors %}
+                <div class="form-errors" role="alert">{{ form.non_field_errors }}</div>
+            {% endif %}
+            <div class="form-row {% if form.name.errors %}errors{% endif %}">
+                <label for="id_name">Name</label>
+                {{ form.name }}
+                {% if form.name.errors %}<div class="field-error" id="name-error" role="alert">{{ form.name.errors }}</div>{% endif %}
+            </div>
+            <div class="form-row {% if form.email.errors %}errors{% endif %}">
+                <label for="id_email">Email</label>
+                {{ form.email }}
+                {% if form.email.errors %}<div class="field-error" id="email-error" role="alert">{{ form.email.errors }}</div>{% endif %}
+            </div>
+            <div class="form-row {% if form.subject.errors %}errors{% endif %}">
+                <label for="id_subject">Subject</label>
+                {{ form.subject }}
+                {% if form.subject.errors %}<div class="field-error" id="subject-error" role="alert">{{ form.subject.errors }}</div>{% endif %}
+            </div>
+            <div class="form-row {% if form.message.errors %}errors{% endif %}">
+                <label for="id_message">Message</label>
+                {{ form.message }}
+                {% if form.message.errors %}<div class="field-error" id="message-error" role="alert">{{ form.message.errors }}</div>{% endif %}
+            </div>
+            <button type="submit" class="contact-submit">Send Message</button>
+        </form>
+        <div class="contact-info">
+            <div class="contact-info-item">
+                <strong class="contact-info-label">Address</strong>
+                <span class="contact-info-value">Epinmi Palace, Epinmi Akoko, Ondo State</span>
+            </div>
+            <div class="contact-info-item">
+                <strong class="contact-info-label">Phone</strong>
+                <a class="contact-info-value" href="tel:+2349034968542">+234 903 496 8542</a>
+            </div>
+            <div class="contact-info-item">
+                <strong class="contact-info-label">Email</strong>
+                <a class="contact-info-value" href="mailto:info@epinmiakoko.ng">info@epinmiakoko.ng</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

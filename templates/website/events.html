@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+{% block title %}Events | Epinmi Akoko Kingdom{% endblock %}
+{% block content %}
+<section class="section-dark section-inner editorial-page events-page">
+    <div class="events-header">
+        <div>
+            <div class="section-number">06</div>
+            <p class="section-label">Events</p>
+            <h2 class="section-title">Cultural events and programs held.</h2>
+        </div>
+    </div>
+
+    <div class="event-section-block">
+        <h3>Upcoming Events</h3>
+        <div class="events-grid events-grid-tight">
+            {% for event in upcoming_events %}
+            <article class="event-card">
+                {% if event.image %}
+                <div class="event-thumb-wrap">
+                    <img src="{{ event.image.url }}" alt="{{ event.title }}" class="event-thumb" loading="lazy">
+                    <div class="event-thumb-caption">
+                        <span>{{ event.title }}</span>
+                    </div>
+                </div>
+                {% endif %}
+                <div class="event-card-body">
+                    <div class="event-date">{{ event.start_date|date:'d M Y' }}</div>
+                    <h4>{{ event.title }}</h4>
+                    <p>{{ event.description|truncatewords:25 }}</p>
+                </div>
+                <div class="event-actions">
+                    <a class="section-cta" href="{{ event.get_absolute_url }}">Event details &rarr;</a>
+                </div>
+            </article>
+            {% empty %}
+            <div class="empty-state">
+                <p>No upcoming events at this time. Check back soon!</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="event-section-block event-section-block-spaced">
+        <div class="events-grid-header">
+            <h3>Past Events</h3>
+            <a href="{% url 'gallery' %}#past-events" class="section-cta">Browse past event gallery &rarr;</a>
+        </div>
+        <div class="events-grid events-grid-tight past-events-lightbox" data-lightbox-gallery>
+            {% for event in past_events %}
+            <article class="event-card gallery-style">
+                {% if event.image %}
+                <button type="button" class="event-thumb-wrap event-lightbox-trigger" data-lightbox-item data-caption="{{ event.title }} - {{ event.start_date|date:'d M Y' }}" aria-label="Open {{ event.title }} image">
+                    <img src="{{ event.image.url }}" alt="{{ event.title }}" class="event-thumb" loading="lazy" data-full="{{ event.image.url }}">
+                    <div class="event-thumb-caption" data-lightbox-caption>
+                        <span>{{ event.title }}</span>
+                    </div>
+                </button>
+                {% endif %}
+                <div class="event-card-body">
+                    <div class="event-date">{{ event.start_date|date:'d M Y' }}</div>
+                    <h4>{{ event.title }}</h4>
+                    <p>{{ event.description|truncatewords:25 }}</p>
+                </div>
+            </article>
+            {% empty %}
+            <div class="empty-state">
+                <p>No past events to display.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<div id="lightbox" class="lightbox" aria-hidden="true" role="dialog" aria-label="Past event gallery">
+    <button class="lightbox-close" aria-label="Close">&times;</button>
+    <img class="lightbox-image" src="" alt="" tabindex="-1">
+    <div class="lightbox-caption"></div>
+    <button class="lightbox-prev" aria-label="Previous">&#8249;</button>
+    <button class="lightbox-next" aria-label="Next">&#8250;</button>
+</div>
+
+{% comment %} JSON-LD for upcoming events {% endcomment %}
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Event",
+    "name": "Epinmi Akoko Upcoming Events",
+    "startDate": "{% if upcoming_events %}{{ upcoming_events.0.start_date|date:'c' }}{% endif %}",
+    "eventStatus": "https://schema.org/EventScheduled",
+    "location": {
+        "@type": "Place",
+        "name": "Epinmi Town Hall",
+        "address": "Epinmi Akoko, Ondo State, Nigeria"
+    }
+}
+</script>
+{% endblock %}

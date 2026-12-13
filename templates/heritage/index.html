@@ -1,0 +1,237 @@
+﻿{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gbiri Heritage | Epinmi Akoko</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Oswald:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=22">
+</head>
+<body class="heritage-site">
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <div class="sidebar-logo-icon">✦</div>
+            <div class="sidebar-logo-text">EPINMI AKOKO<br>HERITAGE</div>
+        </div>
+        <div class="sidebar-divider"></div>
+        <button class="sidebar-menu-btn" type="button" aria-label="Toggle menu">
+            <span></span><span></span><span></span>
+        </button>
+        <ul class="sidebar-nav">
+            <li><a href="#home" class="active">Home</a></li>
+            <li><a href="#history">History</a></li>
+            <li><a href="#heritage">Heritage</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#events">Events</a></li>
+            <li><a href="#news">News</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="sidebar-footer">
+            <div class="sidebar-footer-seal">☼</div>
+            <div class="sidebar-footer-text">Pride. Legacy. Culture.</div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <section class="hero" id="home">
+            <div class="hero-bg"></div>
+            <div class="hero-content">
+                <p class="hero-tagline">The Legend. The Heritage. The Kingdom.</p>
+                <h1 class="hero-title">Gbiri Heritage</h1>
+                <p class="hero-subtitle">Home of the Gbiri • Epinmi Akoko • Culture in Motion</p>
+                <div class="hero-divider"></div>
+                <p class="hero-desc">A cultural heritage portal preserving the history, traditions, and living stories of Epinmi Akoko and the people of Ile-Ife.</p>
+                <div class="hero-actions">
+                    <a href="{% url 'history' %}" class="hero-cta">Explore Full History <span class="hero-cta-arrow">→</span></a>
+                    <a href="{% url 'history' %}#history" class="hero-cta secondary">View History Section</a>
+                </div>
+            </div>
+            <div class="hero-vertical-text">History • Culture • Tradition</div>
+            <div class="hero-scroll">Scroll</div>
+        </section>
+
+        <section class="section-cream" id="history">
+            <div class="section-inner">
+                <div class="section-number">01</div>
+                <p class="section-label">Our History</p>
+                <h2 class="section-title">Rooted in time, shaped by legacy.</h2>
+                <p class="section-desc">Epinmi Akoko stands as a timeless symbol of cultural identity, royal lineage, and community memory. The portals of history tell of honor, wisdom, and continuity.</p>
+                <div class="history-grid">
+                    <div class="history-card">
+                        <h3>Royal lineage</h3>
+                        <p>Explore the ancestry and traditions that still guide the kingdom today.</p>
+                    </div>
+                    <div class="history-card featured">
+                        <h3>Living heritage</h3>
+                        <p>From sacred ceremonies to everyday values, the heritage of Epinmi remains active and alive.</p>
+                    </div>
+                    <div class="history-card">
+                        <h3>Public access</h3>
+                        <p>Learn, explore, and connect with the past through a modern digital experience.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-dark" id="heritage">
+            <div class="section-inner">
+                <div class="section-number">02</div>
+                <p class="section-label">Explore the Heritage</p>
+                <div class="explore-grid">
+                    <div class="explore-card">
+                        <div class="explore-icon">⛩</div>
+                        <h4>History</h4>
+                        <p>Discover stories of Epinmi and its historical significance.</p>
+                    </div>
+                    <div class="explore-card">
+                        <div class="explore-icon">🎭</div>
+                        <h4>Culture</h4>
+                        <p>Celebrate festivals, language, art, rituals, and traditions.</p>
+                    </div>
+                    <div class="explore-card">
+                        <div class="explore-icon">📸</div>
+                        <h4>Gallery</h4>
+                        <p>View images and videos that document important occasions.</p>
+                    </div>
+                    <div class="explore-card">
+                        <div class="explore-icon">📰</div>
+                        <h4>News</h4>
+                        <p>Read recent updates and narrative features from the kingdom.</p>
+                    </div>
+                    <div class="explore-card">
+                        <div class="explore-icon">🗓</div>
+                        <h4>Events</h4>
+                        <p>Keep up with festivals, programs, and public gatherings.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-cream" id="gallery">
+            <div class="section-inner">
+                <div class="gallery-header">
+                    <div>
+                        <div class="section-number">03</div>
+                        <p class="section-label">Gallery</p>
+                        <h2 class="section-title">Moments that speak of heritage.</h2>
+                    </div>
+                    <a href="#contact" class="section-cta">Share a memory →</a>
+                </div>
+                <div class="gallery-grid">
+                    {% for item in gallery_items %}
+                    <div class="gallery-item"><img src="{{ item.image_url }}" alt="{{ item.title }}" loading="lazy"><div class="gallery-overlay"><span>{{ item.caption|default:item.title }}</span></div></div>
+                    {% empty %}
+                    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1544211087-4d3c70cd07a7?w=800&q=80" alt="Cultural festival" loading="lazy"><div class="gallery-overlay"><span>Festival Procession</span></div></div>
+                    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?w=800&q=80" alt="Traditional dance" loading="lazy"><div class="gallery-overlay"><span>Traditional Dance</span></div></div>
+                    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1523527927236-da3e166da1e3?w=800&q=80" alt="Royal ceremony" loading="lazy"><div class="gallery-overlay"><span>Royal Ceremony</span></div></div>
+                    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1489392191049-fc10c97e64b6?w=800&q=80" alt="Historic landmark" loading="lazy"><div class="gallery-overlay"><span>Historic Landmark</span></div></div>
+                    {% endfor %}
+                </div>
+            </div>
+        </section>
+
+        <section class="section-dark" id="events">
+            <div class="section-inner">
+                <div class="events-header">
+                    <div>
+                        <div class="section-number">04</div>
+                        <p class="section-label">Upcoming Events</p>
+                        <h2 class="section-title">Gatherings that unite the people.</h2>
+                    </div>
+                    <a href="#news" class="section-cta">Read latest stories →</a>
+                </div>
+                <div class="events-grid">
+                    {% for item in event_items %}
+                    <article class="event-card">
+                        <div class="event-date">{{ item.event_date|date:"d M Y" }}</div>
+                        <h4>{{ item.title }}</h4>
+                        <p>{{ item.description|default:item.location }}</p>
+                    </article>
+                    {% empty %}
+                    <article class="event-card">
+                        <div class="event-date">15 Jun 2026</div>
+                        <h4>Gbiri Day Celebration</h4>
+                        <p>A day of honor, procession, and cultural performance.</p>
+                    </article>
+                    <article class="event-card">
+                        <div class="event-date">10 Aug 2026</div>
+                        <h4>New Yam Festival</h4>
+                        <p>Marking gratitude, abundance, and ancestral remembrance.</p>
+                    </article>
+                    <article class="event-card">
+                        <div class="event-date">26 Dec 2026</div>
+                        <h4>End of Year Thanksgiving</h4>
+                        <p>Prayer, dance, music, and community fellowship.</p>
+                    </article>
+                    {% endfor %}
+                </div>
+            </div>
+        </section>
+
+        <section class="section-cream" id="news">
+            <div class="section-inner">
+                <div class="news-header">
+                    <div>
+                        <div class="section-number">05</div>
+                        <p class="section-label">News & Articles</p>
+                        <h2 class="section-title">Stories of memory and progress.</h2>
+                    </div>
+                    <a href="#contact" class="section-cta">Contact us →</a>
+                </div>
+                <div class="news-grid">
+                    {% for item in news_items %}
+                    <article class="news-card">
+                        <img src="https://images.unsplash.com/photo-1544211087-4d3c70cd07a7?w=800&q=80" alt="{{ item.title }}" loading="lazy">
+                        <h3>{{ item.title }}</h3>
+                        <p>{{ item.summary }}</p>
+                    </article>
+                    {% empty %}
+                    <article class="news-card">
+                        <img src="https://images.unsplash.com/photo-1544531585-9847b68c8c86?w=800&q=80" alt="Culture article" loading="lazy">
+                        <h3>The Origin of the Gbiri Institution</h3>
+                        <p>A look into the rituals, values, and responsibilities that define the institution.</p>
+                    </article>
+                    <article class="news-card">
+                        <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?w=800&q=80" alt="Heritage article" loading="lazy">
+                        <h3>Preserving Cultural Identity Online</h3>
+                        <p>How digital storytelling makes heritage available to audiences across generations.</p>
+                    </article>
+                    <article class="news-card">
+                        <img src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=800&q=80" alt="Community article" loading="lazy">
+                        <h3>Community Voices of Ile-Ife</h3>
+                        <p>Voices from elders, custodians, and young people shaping the future of heritage.</p>
+                    </article>
+                    {% endfor %}
+                </div>
+            </div>
+        </section>
+
+        <section class="section-dark" id="contact">
+            <div class="section-inner">
+                <div class="contact-grid">
+                    <div>
+                        <div class="section-number">06</div>
+                        <p class="section-label">Contact</p>
+                        <h2 class="section-title">We would love to hear from you.</h2>
+                        <p class="section-desc">Send a message to share stories, ask questions, or connect with the heritage team.</p>
+                    </div>
+                    <div class="contact-form">
+                        <p>This demo page does not accept messages directly. Please use our <a href="{% url 'contact' %}">Contact page</a> to send a message.</p>
+                        <a class="section-cta" href="{% url 'contact' %}">Open Contact Form →</a>
+                    </div>
+                    <div class="contact-info">
+                        <div class="contact-info-item">📍 Epinmi Palace, Epinmi Akoko, Ondo State</div>
+                        <div class="contact-info-item">📞 +234 903 496 8542</div>
+                        <div class="contact-info-item">✉️ info@epinmiakoko.ng</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Inline demo script removed; main.js now handles interactions -->
+</body>
+</html>

@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% block title %}News & Articles | Epinmi Akoko Kingdom{% endblock %}
+{% block meta_description %}Read latest news, historical articles, cultural stories, and announcements from Epinmi Akoko Kingdom.{% endblock %}
+{% block content %}
+<section class="section-cream section-inner editorial-page news-list-page">
+    <div class="news-header">
+        <div>
+            <div class="section-number">05</div>
+            <p class="section-label">News & Articles</p>
+            <h2 class="section-title">Stories from the kingdom.</h2>
+        </div>
+        <a href="{% url 'news_feed' %}" class="section-link rss-badge" target="_blank" rel="noopener">RSS Feed</a>
+    </div>
+
+    <form method="get" action="{% url 'news_list' %}" class="news-search-bar">
+        <input type="search" name="q" value="{{ query }}" placeholder="Search articles by title or keyword..." aria-label="Search news articles">
+        <button type="submit" class="section-cta">Search</button>
+        {% if query or tag %}
+        <a href="{% url 'news_list' %}" class="section-link clear-search">Clear filter</a>
+        {% endif %}
+    </form>
+
+    {% if tag %}
+    <p class="filter-notice">Showing articles tagged with: <strong>#{{ tag }}</strong></p>
+    {% endif %}
+
+    <div class="news-grid">
+        {% for article in articles %}
+        <article class="news-card{% if article.featured_image %} news-card-featured{% endif %}">
+            {% if article.featured_image %}
+            <img src="{{ article.featured_image.url }}" alt="{{ article.title }}" loading="lazy">
+            {% endif %}
+            <div class="news-card-content">
+                <p class="news-card-meta">{{ article.published_date|date:'F j, Y' }} &bull; <a href="{% url 'author_articles' article.author_slug %}">{{ article.author }}</a></p>
+                <h3>{{ article.title }}</h3>
+                <p>{{ article.excerpt|truncatewords:25 }}</p>
+                <a href="{{ article.get_absolute_url }}" class="news-link">Read More <span>&rarr;</span></a>
+            </div>
+        </article>
+        {% empty %}
+        <article class="news-card empty-notice">
+            <h3>No articles found</h3>
+            <p>No stories matched your search criteria. Please try another search or check back later.</p>
+        </article>
+        {% endfor %}
+    </div>
+
+    {% if articles.has_other_pages %}
+    <div class="pagination">
+        {% if articles.has_previous %}
+        <a href="?page={{ articles.previous_page_number }}{% if query %}&q={{ query|urlencode }}{% endif %}{% if tag %}&tag={{ tag|urlencode }}{% endif %}" class="pagination-link">&larr; Previous</a>
+        {% endif %}
+        <span class="pagination-info">Page {{ articles.number }} of {{ articles.paginator.num_pages }}</span>
+        {% if articles.has_next %}
+        <a href="?page={{ articles.next_page_number }}{% if query %}&q={{ query|urlencode }}{% endif %}{% if tag %}&tag={{ tag|urlencode }}{% endif %}" class="pagination-link">Next &rarr;</a>
+        {% endif %}
+    </div>
+    {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}{{ article.title }} | Epinmi Akoko Kingdom{% endblock %}
+{% block meta_description %}{{ article.excerpt|default:article.title }}{% endblock %}
+{% block og_title %}{{ article.title }}{% endblock %}
+{% block og_description %}{{ article.excerpt|default:article.title }}{% endblock %}
+{% block og_image %}{% if article.featured_image %}{{ article.featured_image.url }}{% else %}{% static 'images/og-default.jpg' %}{% endif %}{% endblock %}
+{% block content %}
+<section class="section-cream section-inner editorial-page detail-page news-detail-page">
+    <div class="section-number">05</div>
+    <p class="section-label">News Detail</p>
+    <h2 class="section-title">{{ article.title }}</h2>
+    <p class="section-desc">{{ article.excerpt }}</p>
+    <div class="news-article-detail">
+        {% if article.featured_image %}
+        <div class="news-detail-image-wrap">
+            <img src="{{ article.featured_image.url }}" alt="{{ article.title }}" loading="lazy">
+        </div>
+        {% endif %}
+        <p class="news-card-meta"><strong>Author:</strong> <a href="{% url 'author_articles' article.author_slug %}">{{ article.author }}</a> &bull; <strong>Published:</strong> {{ article.published_date|date:'F j, Y' }} &bull; <strong>Views:</strong> {{ article.views }}</p>
+        <div class="news-body-content">
+            {{ article.content|linebreaks }}
+        </div>
+    </div>
+    <div style="margin-top: 24px;">
+        <a href="{% url 'news_list' %}" class="section-link">&larr; Back to all articles</a>
+    </div>
+    <div class="section-divider"></div>
+    {% if related %}
+    <div class="related-articles">
+        <h3 class="related-articles-title">Related Articles</h3>
+        <div class="news-grid">
+            {% for item in related %}
+            <article class="news-card">
+                {% if item.featured_image %}<img src="{{ item.featured_image.url }}" alt="{{ item.title }}" loading="lazy">{% endif %}
+                <h3>{{ item.title }}</h3>
+                <p class="news-card-meta">{{ item.published_date|date:'F j, Y' }}</p>
+                <a href="{{ item.get_absolute_url }}" class="news-link">Read More <span>&rarr;</span></a>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}

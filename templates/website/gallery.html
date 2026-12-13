@@ -1,0 +1,114 @@
+{% extends 'base.html' %}
+{% block title %}Gallery | Epinmi Akoko Kingdom{% endblock %}
+{% block meta_description %}Explore photos, historical videos, and cultural memories of Epinmi Akoko Kingdom.{% endblock %}
+{% block content %}
+<section class="section-cream section-inner editorial-page gallery-page">
+    <div class="gallery-header">
+        <div>
+            <div class="section-number">04</div>
+            <p class="section-label">Gallery</p>
+            <h2 class="section-title">Photos and videos from our cultural life.</h2>
+        </div>
+    </div>
+
+    <!-- Category Filter Tabs -->
+    <div class="gallery-filter-tabs">
+        <a href="{% url 'gallery' %}" class="filter-tab {% if not selected_category %}active{% endif %}">All</a>
+        {% for cat_val, cat_label in categories %}
+        <a href="?category={{ cat_val }}" class="filter-tab {% if selected_category == cat_val %}active{% endif %}">{{ cat_label }}</a>
+        {% endfor %}
+    </div>
+
+    <div class="gallery-grid" id="gallery-grid">
+        {% for image in images %}
+        <div class="gallery-item" data-index="{{ forloop.counter0 }}" data-lightbox-item role="button" tabindex="0" aria-label="View {{ image.title }}">
+            {% if image.thumbnail %}
+            <img src="{{ image.thumbnail.url }}" srcset="{{ image.srcset }}" sizes="(max-width: 900px) 100vw, 33vw" alt="{{ image.title }}" loading="lazy" data-full="{{ image.image.url }}">
+            {% else %}
+            <img src="{{ image.image.url }}" srcset="{{ image.srcset }}" sizes="(max-width: 900px) 100vw, 33vw" alt="{{ image.title }}" loading="lazy" data-full="{{ image.image.url }}">
+            {% endif %}
+            <div class="gallery-overlay"><span>{{ image.title }}</span></div>
+        </div>
+        {% empty %}
+        <div class="empty-state">
+            <p>Gallery is currently being populated. Check back soon!</p>
+        </div>
+        {% endfor %}
+    </div>
+
+    {% if images.has_other_pages %}
+    <div class="pagination">
+        {% if images.has_previous %}
+        <a href="?page={{ images.previous_page_number }}{% if selected_category %}&category={{ selected_category }}{% endif %}" class="pagination-link">&larr; Previous</a>
+        {% endif %}
+        <span class="pagination-info">Page {{ images.number }} of {{ images.paginator.num_pages }}</span>
+        {% if images.has_next %}
+        <a href="?page={{ images.next_page_number }}{% if selected_category %}&category={{ selected_category }}{% endif %}" class="pagination-link">Next &rarr;</a>
+        {% endif %}
+    </div>
+    {% endif %}
+
+    <!-- Lightbox container -->
+    <div id="lightbox" class="lightbox" aria-hidden="true" role="dialog" aria-label="Photo Lightbox">
+        <button class="lightbox-close" aria-label="Close lightbox">&times;</button>
+        <img class="lightbox-image" src="" alt="">
+        <div class="lightbox-caption"></div>
+        <button class="lightbox-prev" aria-label="Previous photo">&#8249;</button>
+        <button class="lightbox-next" aria-label="Next photo">&#8250;</button>
+    </div>
+    <div class="section-divider"></div>
+    <section class="section-dark past-events-section" id="past-events">
+        <div class="section-inner">
+            <div class="gallery-header">
+                <div>
+                    <div class="section-number">05</div>
+                    <p class="section-label">Past Events</p>
+                    <h2 class="section-title">Memories from recent cultural programs.</h2>
+                </div>
+            </div>
+            <div class="events-grid">
+                {% for event in past_events %}
+                <a href="{{ event.get_absolute_url }}" class="event-card event-card-link">
+                    <div class="event-date">{{ event.start_date|date:'d M Y' }}</div>
+                    <h4>{{ event.title }}</h4>
+                    <p>{{ event.description|truncatewords:20 }}</p>
+                </a>
+                {% empty %}
+                <div class="empty-state">
+                    <p>No past events to display.</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+    <div class="section-divider"></div>
+    <div class="news-grid">
+        {% for video in videos %}
+        <article class="news-card">
+            {% if video.video_file %}
+            <video class="gallery-video" controls preload="metadata" {% if video.thumbnail %}poster="{{ video.thumbnail.url }}"{% endif %}>
+                <source src="{{ video.video_file.url }}">
+                Your browser does not support the video tag.
+            </video>
+            {% elif video.youtube_url %}
+            {% if video.thumbnail %}
+            <a href="{{ video.youtube_url }}" target="_blank" rel="noopener">
+                <img src="{{ video.thumbnail.url }}" alt="{{ video.title }}" loading="lazy">
+            </a>
+            {% else %}
+            <a class="video-link-card" href="{{ video.youtube_url }}" target="_blank" rel="noopener">Watch Video</a>
+            {% endif %}
+            {% elif video.thumbnail %}
+            <img src="{{ video.thumbnail.url }}" alt="{{ video.title }}" loading="lazy">
+            {% endif %}
+            <h3>{{ video.title }}</h3>
+            <p>{{ video.description|truncatewords:20 }}</p>
+        </article>
+        {% empty %}
+        <div class="empty-state">
+            <p>Video gallery coming soon!</p>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

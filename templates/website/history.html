@@ -1,0 +1,26 @@
+﻿{% extends 'base.html' %}
+{% block title %}History | Epinmi Akoko Kingdom{% endblock %}
+{% block content %}
+<section class="section-cream section-inner editorial-page history-page">
+    <div class="section-number">01</div>
+    <p class="section-label">History</p>
+    <h2 class="section-title">A timeline of our kingdom.</h2>
+    <div class="history-grid">
+        {% for entry in entries %}
+        <div class="history-card">
+            <div class="history-card-header">
+                {% if entry.year %}<span class="history-year">{{ entry.year }}</span>{% endif %}
+                <h3>{{ entry.title }}</h3>
+            </div>
+            <p>{{ entry.content|truncatewords:40 }}</p>
+            {% if entry.source %}<p class="history-source">Source: {{ entry.source }}</p>{% endif %}
+            <a href="{% url 'history_detail' entry.pk %}" class="section-cta">Read full story <span>&rarr;</span></a>
+        </div>
+        {% empty %}
+        <div class="empty-state" style="grid-column: 1 / -1; text-align: center; padding: 60px 20px;">
+            <p>Historical records are being compiled. Check back soon!</p>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
